@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE_CONFIG } from "../data/site";
+
+const title = "Contact Us | Greenlit for Shopify";
+const description =
+  "Send a message with your name and description to the Greenlit team for Shopify and Google Merchant Center support.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Contact us", item: "https://getgreenlit.shop/contact/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Contact Us"
+    title="Send us a message"
+    lead="Tell us your name and how we can help with your Shopify feed or Google Merchant Center setup."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Contact us" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: start; gap: var(--space-8);">
+        <div class="card">
+          <h2>Contact form</h2>
+          <p>
+            Fill out your name and a short description below, then submit your message.
+          </p>
+
+          <form
+            id="contact-form"
+            class="form-stack"
+            action={SITE_CONFIG.forms.w3formsEndpoint}
+            method="POST"
+            data-endpoint={SITE_CONFIG.forms.w3formsEndpoint}
+            data-access-key={SITE_CONFIG.forms.w3formsContactKey}
+            data-support-email={SITE_CONFIG.supportEmail}
+            novalidate
+          >
+            {SITE_CONFIG.forms.w3formsContactKey && (
+              <input type="hidden" name="access_key" value={SITE_CONFIG.forms.w3formsContactKey} />
+            )}
+            <input type="hidden" name="subject" value="Greenlit Contact Message" />
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              style="position: absolute; left: -9999px;"
+            />
+
+            <div>
+              <label for="contact-name" class="form-label">Name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your name"
+                class="form-control"
+              />
+            </div>
+
+            <div>
+              <label for="contact-description" class="form-label">Description</label>
+              <textarea
+                id="contact-description"
+                name="message"
+                rows="5"
+                required
+                placeholder="Share your Shopify store domain, Merchant Center question, or feedback..."
+                aria-describedby="contact-description-hint"
+                class="form-control"
+              ></textarea>
+              <p id="contact-description-hint" class="form-hint">
+                Include your email or store domain inside your description if you would like a reply.
+              </p>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">Submit</button>
+              <a href="/waitlist/" class="btn btn-secondary">Join the waitlist</a>
+            </div>
+          </form>
+
+          <div
+            id="contact-status"
+            role="status"
+            aria-live="polite"
+            class="card"
+            style="margin-top: var(--space-6); background: var(--bg-subtle); border-color: var(--border-subtle);"
+          >
+            <p style="margin: 0; font-weight: 600; color: var(--text-primary);">Ready when you are</p>
+            <p style="margin: var(--space-1) 0 0; font-size: 0.9375rem; color: var(--text-secondary);">
+              Or write directly to{" "}
+              <a href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tint">
+          <h2>Other helpful resources</h2>
+          <p>
+            Prefer looking up an answer yourself first? Check our support docs or test barcodes immediately:
+          </p>
+          <ul style="margin: 0; padding-left: var(--space-4); color: var(--text-secondary); display: grid; gap: var(--space-2);">
+            <li><a href="/waitlist/">Join the waitlist</a> &mdash; enter only your email for early access</li>
+            <li><a href="/support/">Support overview</a> &mdash; helpful details to share for faster debugging</li>
+            <li><a href="/help/">Help center &amp; FAQ</a> &mdash; billing, alerts, and Merchant Center statuses</li>
+            <li><a href="/guides/">Merchant guides</a> &mdash; step-by-step Shopify &amp; GTIN walkthroughs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { attachStaticFormHandler } from "../lib/form-submit";
+
+    const formEl = document.getElementById("contact-form");
+    const nameInput = document.getElementById("contact-name") as HTMLInputElement | null;
+    const descInput = document.getElementById("contact-description") as HTMLTextAreaElement | null;
+
+    if (formEl && nameInput && descInput) {
+      const endpoint = formEl.getAttribute("data-endpoint") ?? "";
+      const accessKey = formEl.getAttribute("data-access-key") ?? "";
+      const supportEmail = formEl.getAttribute("data-support-email") ?? "support@getgreenlit.shop";
+
+      attachStaticFormHandler({
+        formId: "contact-form",
+        statusBoxId: "contact-status",
+        endpoint,
+        accessKey,
+        supportEmail,
+        successTitle: "Message sent",
+        successDetail: "Thank you for contacting Greenlit. We aim to reply within 1 business day.",
+        fallbackTitle: "Send this message in your email app",
+        validateAndBuild: () => {
+          const name = nameInput.value.trim();
+          const description = descInput.value.trim();
+          if (!name) {
+            return {
+              ok: false,
+              message: "Please enter your name.",
+              focusElement: nameInput,
+            };
+          }
+          if (!description) {
+            return {
+              ok: false,
+              message: "Please enter a brief description before submitting.",
+              focusElement: descInput,
+            };
+          }
+          return {
+            ok: true,
+            payload: {
+              subject: `Greenlit Contact Message from ${name}`,
+              body: `Name: ${name}\n\nDescription:\n${description}\n`,
+              fields: { name, message: description, form_type: "contact" },
+            },
+          };
+        },
+      });
+    }
+  </script>
+</BaseLayout>

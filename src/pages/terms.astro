@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE_CONFIG } from "../data/site";
+import {
+  ANNUAL_DISCOUNT_PERCENT,
+  PLAN_TRIAL_DAYS,
+  PRICING_BY_TIER,
+  VARIANT_SAFETY_MULTIPLIER,
+} from "../data/pricing";
+
+const title = "Terms of Service | Greenlit for Shopify";
+const description =
+  "Service terms for Greenlit: Shopify Billing plans, usage limits, health score disclaimers, and account termination.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Terms of service", item: "https://getgreenlit.shop/terms/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Legal Terms"
+    title="Greenlit Terms of Service"
+    lead="Clear rules governing use of the Greenlit Shopify application and related tools provided at getgreenlit.shop."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Terms of service" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container article-prose">
+      <p style="font-size: 0.9375rem; color: var(--text-muted);">Effective date: December 2026</p>
+
+      <h2>1. What Greenlit provides</h2>
+      <p>
+        Greenlit helps Shopify merchants submit product catalog data to Google Merchant Center via the Google Merchant API, monitor product approval statuses and storefront readiness checks, validate GTIN barcodes, apply optional feed-level formatting adjustments, and receive email notifications when catalog status drops occur.
+      </p>
+
+      <h2>2. Google Merchant Center results not guaranteed</h2>
+      <p>
+        {SITE_CONFIG.legalDisclaimer} Google LLC independently enforces all Merchant Center policies, website requirements, account verification rules, and product approval decisions. Using Greenlit does not guarantee product approval, ad impressions, ranking, or revenue.
+      </p>
+      <p>
+        Greenlit&apos;s 0-100 Health Score is Greenlit&apos;s internal diagnostic calculation based on your approved, limited, and disapproved items; it is not an official Google metric.
+      </p>
+
+      <h2>3. Merchant responsibilities</h2>
+      <ul>
+        <li>Ensure you have legal authorization to publish all product claims, images, trademarks, barcodes, pricing, and policies on your connected Shopify store and Merchant Center account.</li>
+        <li>Maintain accurate storefront policies (contact information, shipping, refunds, privacy, terms) and valid domain verification inside Merchant Center.</li>
+        <li>Keep alert recipient email settings accurate and avoid enabling test or automated traffic that abuses rate limits.</li>
+      </ul>
+
+      <h2>4. Plans, trials, and Shopify Billing</h2>
+      <p>
+        All recurring subscriptions, first-time {PLAN_TRIAL_DAYS}-day free trials on paid plans, optional annual billing ({ANNUAL_DISCOUNT_PERCENT}% off), upgrades, downgrades, and cancellations are processed directly through Shopify Billing.
+      </p>
+      <ul>
+        <li>
+          Each tier includes an active Shopify product limit ({PRICING_BY_TIER.FREE.name}:{" "}
+          {PRICING_BY_TIER.FREE.productLimit}, {PRICING_BY_TIER.STANDARD.name}:{" "}
+          {PRICING_BY_TIER.STANDARD.productLimit}, {PRICING_BY_TIER.PLUS.name}:{" "}
+          {PRICING_BY_TIER.PLUS.productLimit.toLocaleString("en-US")}) and a{" "}
+          {VARIANT_SAFETY_MULTIPLIER}x variant safety cap per tier.
+        </li>
+        <li>If your store exceeds its active plan cap, Greenlit continues keeping oldest eligible products up to your limit updated without silently deleting previously sent items, and pauses newly added over-limit products until you upgrade or archive items.</li>
+      </ul>
+
+      <h2>5. Termination &amp; liability</h2>
+      <p>
+        You may stop using Greenlit at any time by disconnecting Google inside Settings or uninstalling the application from your Shopify Admin Apps panel.
+      </p>
+      <p>
+        To the maximum extent permitted by applicable law, Greenlit is provided &ldquo;as is&rdquo; without warranties of uninterrupted third-party API availability from Shopify or Google, and Greenlit&apos;s aggregate liability will not exceed the subscription fees paid for the app during the preceding three months.
+      </p>
+
+      <h2>6. Questions</h2>
+      <p>
+        Contact <a href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a> for questions regarding these terms.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

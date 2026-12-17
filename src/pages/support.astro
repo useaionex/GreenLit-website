@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE_CONFIG } from "../data/site";
+
+const title = "Support & Contact | Greenlit for Shopify";
+const description =
+  "Get help with Shopify setup, Google Merchant Center status questions, plan changes, or data deletion inquiries.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Support", item: "https://getgreenlit.shop/support/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Support"
+    title="Need a hand with your feed or setup?"
+    lead="Reach us directly by email or browse plain-English troubleshooting guides right here."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Support" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Email &amp; contact form</h2>
+          <p>
+            Send us a note anytime via our <a href="/contact/">Contact us form</a> or by email at{" "}
+            <a href={`mailto:${SITE_CONFIG.supportEmail}`}><strong>{SITE_CONFIG.supportEmail}</strong></a>.
+            We aim to reply within 1 business day.
+          </p>
+          <p style="font-size: 0.9375rem; font-weight: 600; margin-bottom: var(--space-2);">Helpful details to include:</p>
+          <ul style="margin: 0 0 var(--space-6); padding-left: var(--space-4); color: var(--text-secondary);">
+            <li>Your <code>myshopify.com</code> domain</li>
+            <li>Which screen or Google issue code you are looking at</li>
+            <li>Whether the store is live or still in password protection</li>
+          </ul>
+          <a href="/contact/" class="btn btn-primary" style="align-self: flex-start;">Open Contact us form</a>
+        </article>
+
+        <article class="card">
+          <h2>Self-serve troubleshooting</h2>
+          <p>Check whether one of these quick tools resolves your question right away:</p>
+          <ul style="margin: 0; padding-left: var(--space-4); color: var(--text-secondary); display: grid; gap: var(--space-2);">
+            <li><a href="/help/">Help center &amp; FAQ</a> &mdash; setup, statuses, alerts, and billing</li>
+            <li><a href="/guides/">Merchant Center guides</a> &mdash; GTINs, policies, review timing, and stock sync</li>
+            <li><a href="/tools/gtin-checker/">Free GTIN checker</a> &mdash; test any barcode locally in your browser</li>
+            <li><a href="/privacy/">Privacy Policy</a> &mdash; token storage and deletion timing</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

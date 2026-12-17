@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE_CONFIG } from "../data/site";
+
+const title = "Privacy Policy | Greenlit for Shopify";
+const description =
+  "What store data Greenlit reads from Shopify, how long data is kept, who receives it, and how deletion works.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Privacy policy", item: "https://getgreenlit.shop/privacy/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Legal & Privacy"
+    title="Greenlit Privacy Policy"
+    lead="Plain-English explanation of what store data Greenlit reads from Shopify, how it is protected, and how you can remove it."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Privacy policy" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container article-prose">
+      <p style="font-size: 0.9375rem; color: var(--text-muted);">Effective date: December 2026</p>
+
+      <h2>1. Data we read from Shopify</h2>
+      <p>Greenlit accesses only the permissions required to build your product feed and monitor Merchant Center readiness:</p>
+      <ul>
+        <li>
+          <strong>Products and variants (<code>read_products</code>):</strong> titles, descriptions, vendors, product types, handles, publication statuses, image URLs, SKUs, barcodes (GTINs), prices, variant inventory policy, and inventory item links.
+        </li>
+        <li>
+          <strong>Inventory availability (<code>read_inventory</code>):</strong> tracked status and available quantities used to determine whether items are in stock or out of stock.
+        </li>
+        <li>
+          <strong>Storefront metadata &amp; alert contact:</strong> your shop domain, primary currency, country code, development-store status, and the store contact email used as the default recipient for optional feed alerts.
+        </li>
+      </ul>
+      <p>
+        <strong>Zero customer personal data:</strong> Greenlit does not request Shopify customer or order scopes and never reads customer names, shipping addresses, orders, or payment records.
+      </p>
+
+      <h2>2. Data stored by Greenlit</h2>
+      <ul>
+        <li>Product and variant snapshots paired with your chosen feed-level formatting toggles.</li>
+        <li>Google OAuth connection details (your Google email, selected Merchant Center account ID, API data source ID, and encrypted refresh tokens using AES-256-GCM).</li>
+        <li>Product approval statuses, issue details, status change history, daily health score snapshots, and storefront page check pass/fail summaries.</li>
+        <li>Alert recipient email address, notification history log, cryptographic SHA-256 hashes of one-click unsubscribe tokens, and Shopify subscription plan state.</li>
+      </ul>
+
+      <h2>3. Who receives your data</h2>
+      <ul>
+        <li><strong>Google LLC (Merchant API):</strong> When you connect a Merchant Center account, Greenlit transmits active product inputs (title, plain-text description, product link, image link, availability, price, brand, GTIN/identifier state) directly to Google to populate your feed.</li>
+        <li><strong>Transactional email delivery provider:</strong> Receives only your chosen alert recipient email address and the alert summary message when alert emails are enabled.</li>
+        <li><strong>Hosting and managed database infrastructure:</strong> Stores encrypted credentials and application state on managed cloud servers located in the hosting region selected for deployment.</li>
+      </ul>
+      <p>We never sell merchant data or share store catalogs with third-party data brokers or advertisers.</p>
+
+      <h2>4. Cookies and analytics on this website</h2>
+      <p>
+        This marketing website (<code>getgreenlit.shop</code>) sets no third-party advertising cookies and runs no third-party tracking scripts by default.
+      </p>
+
+      <h2>5. Retention and data deletion</h2>
+      <ul>
+        <li><strong>Disconnecting Google:</strong> Immediately revokes OAuth access with Google, deletes stored OAuth tokens and selected Merchant Center settings, and cancels queued sync and status jobs.</li>
+        <li><strong>Uninstalling Greenlit:</strong> Immediately deletes active Shopify login sessions, cancels queued jobs, and marks the shop uninstalled.</li>
+        <li><strong>Automated redaction (<code>shop/redact</code>):</strong> Around 48 hours after uninstall, Shopify triggers our automated redaction webhook, which permanently removes your shop row along with all products, variants, feed results, issues, snapshots, page checks, alert recipients, alert history, and unsubscribe tokens.</li>
+        <li><strong>Database backups:</strong> Automated infrastructure backups expire cleanly on a rolling schedule rather than immediately on webhook delivery.</li>
+        <li><strong>Early deletion requests:</strong> Email <a href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a> with your <code>myshopify.com</code> domain if you want manual deletion confirmed immediately after uninstall.</li>
+      </ul>
+
+      <h2>6. Compliance webhooks &amp; contact</h2>
+      <p>
+        Greenlit implements Shopify&apos;s mandatory <code>customers/data_request</code>, <code>customers/redact</code>, and <code>shop/redact</code> endpoints. Because Greenlit collects no customer records, customer privacy requests contain zero stored customer entries.
+      </p>
+      <p>
+        For privacy inquiries or data deletion requests, contact <a href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

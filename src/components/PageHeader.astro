@@ -1,0 +1,21 @@
+---
+import Breadcrumb, { type BreadcrumbItem } from "./Breadcrumb.astro";
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lead: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+}
+
+const { eyebrow, title, lead, breadcrumbs } = Astro.props;
+---
+
+<section class="section section-surface" style="padding-block: var(--space-12);">
+  <div class="container">
+    {breadcrumbs && <Breadcrumb items={breadcrumbs} />}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 style="max-width: 24ch;">{title}</h1>
+    <p class="lead" style="margin-bottom: 0;">{lead}</p>
+  </div>
+</section>

@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE_CONFIG } from "../data/site";
+import { PLAN_TRIAL_DAYS, PRICING_BY_TIER } from "../data/pricing";
+
+const title = "Join the Waitlist | Greenlit for Shopify";
+const description =
+  "Enter your email to join the Greenlit Shopify app waitlist and receive notification when Merchant Center monitoring opens.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Join the waitlist", item: "https://getgreenlit.shop/waitlist/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Early Access"
+    title="Join the Greenlit waitlist"
+    lead="Enter your email address below and we will notify you as soon as Shopify App Store installation opens."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Join the waitlist" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: start; gap: var(--space-8);">
+        <div class="card">
+          <h2>Request waitlist access</h2>
+          <p>
+            No spam &mdash; we only email when access opens. Zero credit card required.
+          </p>
+
+          <form
+            id="waitlist-form"
+            class="form-stack"
+            action={SITE_CONFIG.forms.w3formsEndpoint}
+            method="POST"
+            data-endpoint={SITE_CONFIG.forms.w3formsEndpoint}
+            data-access-key={SITE_CONFIG.forms.w3formsWaitlistKey}
+            data-support-email={SITE_CONFIG.supportEmail}
+            novalidate
+          >
+            {SITE_CONFIG.forms.w3formsWaitlistKey && (
+              <input type="hidden" name="access_key" value={SITE_CONFIG.forms.w3formsWaitlistKey} />
+            )}
+            <input type="hidden" name="subject" value="Greenlit Waitlist Signup" />
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              style="position: absolute; left: -9999px;"
+            />
+
+            <div>
+              <label for="waitlist-email" class="form-label">Email address</label>
+              <input
+                id="waitlist-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@yourstore.com"
+                aria-describedby="waitlist-email-hint"
+                class="form-control"
+              />
+              <p id="waitlist-email-hint" class="form-hint">
+                Enter the best email address for early access updates.
+              </p>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary">Submit email</button>
+              <a href="/contact/" class="btn btn-secondary">Contact us instead</a>
+            </div>
+          </form>
+
+          <div
+            id="waitlist-status"
+            role="status"
+            aria-live="polite"
+            class="card"
+            style="margin-top: var(--space-6); background: var(--bg-subtle); border-color: var(--border-subtle);"
+          >
+            <p style="margin: 0; font-weight: 600; color: var(--text-primary);">Waiting for your email</p>
+            <p style="margin: var(--space-1) 0 0; font-size: 0.9375rem; color: var(--text-secondary);">
+              Enter your email address above and click Submit email.
+            </p>
+          </div>
+        </div>
+
+        <div class="card card-tint">
+          <h2>Have a specific store question first?</h2>
+          <p>
+            If you want to ask about your Shopify catalog size, barcode validation, or Google Merchant Center setup before joining, send us a message on our Contact us page.
+          </p>
+          <ul style="margin: 0 0 var(--space-6); padding-left: var(--space-4); color: var(--text-secondary);">
+            <li style="margin-bottom: var(--space-2);">
+              Free tier includes up to {PRICING_BY_TIER.FREE.productLimit} active Shopify products.
+            </li>
+            <li style="margin-bottom: var(--space-2);">
+              Paid plans include a first-time {PLAN_TRIAL_DAYS}-day free trial via Shopify Billing.
+            </li>
+            <li>Or try our <a href="/tools/gtin-checker/">free GTIN checker</a> right away without signing up.</li>
+          </ul>
+          <a href="/contact/" class="btn btn-secondary" style="align-self: flex-start;">Go to Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { attachStaticFormHandler } from "../lib/form-submit";
+
+    const formEl = document.getElementById("waitlist-form");
+    const emailInput = document.getElementById("waitlist-email") as HTMLInputElement | null;
+
+    if (formEl && emailInput) {
+      const endpoint = formEl.getAttribute("data-endpoint") ?? "";
+      const accessKey = formEl.getAttribute("data-access-key") ?? "";
+      const supportEmail = formEl.getAttribute("data-support-email") ?? "support@getgreenlit.shop";
+
+      attachStaticFormHandler({
+        formId: "waitlist-form",
+        statusBoxId: "waitlist-status",
+        endpoint,
+        accessKey,
+        supportEmail,
+        successTitle: "You're on the waitlist",
+        successDetail:
+          "Thanks for joining the Greenlit waitlist. We will notify your inbox as soon as installation opens.",
+        fallbackTitle: "Send your waitlist email to confirm",
+        validateAndBuild: () => {
+          const email = emailInput.value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!email) {
+            return {
+              ok: false,
+              message: "Please enter your email address before submitting.",
+              focusElement: emailInput,
+            };
+          }
+          if (!emailPattern.test(email)) {
+            return {
+              ok: false,
+              message: "Please enter a valid email address (for example name@store.com).",
+              focusElement: emailInput,
+            };
+          }
+          return {
+            ok: true,
+            payload: {
+              subject: "Greenlit Waitlist Signup",
+              body: `Waitlist email: ${email}\n`,
+              fields: { email, form_type: "waitlist" },
+            },
+          };
+        },
+      });
+    }
+  </script>
+</BaseLayout>

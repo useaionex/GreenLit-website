@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { getPrimaryCta, SITE_CONFIG } from "../data/site";
+
+const cta = getPrimaryCta();
+const title = "About Greenlit | Google Feed Clarity for Shopify";
+const description =
+  "Learn why we built Greenlit as an independent Shopify app focused on Google Merchant API reliability and plain-English diagnostics.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "About", item: "https://getgreenlit.shop/about/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="About"
+    title="Clarity over guesswork for Shopify feeds"
+    lead="Greenlit was built to replace cryptic Merchant Center dashboards with clear, honest product diagnostics directly inside Shopify Admin."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "About" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container article-prose">
+      <h2>Why Greenlit exists</h2>
+      <p>
+        Most store owners install a feed app only to see products appear in Google with no plain explanation when something goes wrong. A wrong barcode digit, missing policy page, or draft status sync lag can stop products from appearing for days.
+      </p>
+      <p>
+        Greenlit pairs native integration with Google&apos;s Merchant API (succeeding the retired Content API for Shopping, closed August 18, 2026) with readable explanations and preventative checks.
+      </p>
+
+      <h2>What we commit to</h2>
+      <ul>
+        <li><strong>Honest numbers:</strong> Newly submitted products awaiting Google indexing are shown transparently rather than inflated as Under review.</li>
+        <li><strong>Least-privilege permissions:</strong> Greenlit requests only <code>read_products</code> and <code>read_inventory</code> and never asks for customer orders or write access to your catalog.</li>
+        <li><strong>Clear independence:</strong> {SITE_CONFIG.legalDisclaimer}</li>
+      </ul>
+
+      <div class="btn-group" style="margin-top: var(--space-6);">
+        <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+        <a href="/security/" class="btn btn-secondary">Read our Security &amp; Data practices</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

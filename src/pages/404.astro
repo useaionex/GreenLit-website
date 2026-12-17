@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Greenlit"
+  description="The page you requested could not be found on getgreenlit.shop."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container prose-width">
+      <p class="eyebrow">404 &middot; Not found</p>
+      <h1>We couldn&apos;t find that page</h1>
+      <p class="lead">
+        The link may be outdated or typed incorrectly. Use one of the starting points below to get back on track.
+      </p>
+      <div class="btn-group" style="margin-top: var(--space-6);">
+        <a href="/" class="btn btn-primary">Go to Home</a>
+        <a href="/features/" class="btn btn-secondary">Explore Features</a>
+        <a href="/guides/" class="btn btn-secondary">Read Guides</a>
+        <a href="/tools/gtin-checker/" class="btn btn-secondary">GTIN Checker Tool</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { getPrimaryCta } from "../../data/site";
+
+const cta = getPrimaryCta();
+const guides = (await getCollection("guides")).sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const title = "Shopify Google Merchant Center Guides | Greenlit";
+const description =
+  "Plain-English guides to Google Merchant Center disapprovals, GTIN barcode rules, required Shopify policy pages, review timing, and stock sync.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Guides", item: "https://getgreenlit.shop/guides/" },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/images/og/og-guides.png"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="Merchant Guides"
+    title="Practical guides for Shopify &amp; Google Merchant Center"
+    lead="Plain-English walkthroughs based on Google's Merchant API documentation and Shopify Admin settings. Each guide lists sources and when it was last checked."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Guides" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {guides.map((entry) => (
+          <a href={`/guides/${entry.id}/`} class="card card-link">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4);">
+              <span class="badge badge-success">{entry.data.topic}</span>
+              <span style="font-size: 0.8125rem; color: var(--text-muted);">{entry.data.readingTime}</span>
+            </div>
+            <h2>{entry.data.title}</h2>
+            <p style="flex: 1;">{entry.data.description}</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.875rem; color: var(--brand-on-tint); font-weight: 600;">
+              <span>Read guide &rarr;</span>
+              <span style="font-weight: 400; color: var(--text-muted);">Checked {entry.data.lastChecked}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="card card-tint" style="margin-top: var(--space-8); align-items: flex-start;">
+        <h2>Test your barcodes before launching</h2>
+        <p>
+          Try our browser-only GTIN validation tool to spot invalid check digits before uploading products to Merchant Center.
+        </p>
+        <div class="btn-group">
+          <a href="/tools/gtin-checker/" class="btn btn-secondary">Open GTIN checker</a>
+          <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

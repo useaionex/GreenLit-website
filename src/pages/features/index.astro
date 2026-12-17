@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { FEATURES, COMING_SOON_FEATURES } from "../../data/features";
+import { getPrimaryCta } from "../../data/site";
+
+const cta = getPrimaryCta();
+const title = "Features Overview | Greenlit for Shopify";
+const description =
+  "Explore Greenlit for Shopify: Merchant API status dashboard, plain-words fixes, health score, store page checks, GTIN helper, and alerts.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Features", item: "https://getgreenlit.shop/features/" },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/images/og/og-features.png"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="Capabilities"
+    title="Everything in Greenlit for Shopify"
+    lead="Built natively for Google's Merchant API, with plain-English diagnostics, preventative checks, and automated updates inside Shopify Admin."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Features" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Available today</h2>
+        <p>Every feature below runs in Greenlit right now using read-only Shopify product and inventory permissions.</p>
+      </div>
+      <div class="grid-3">
+        {FEATURES.map((feat) => (
+          <a href={`/features/${feat.slug}/`} class="card card-link">
+            <span class="badge badge-success" style="align-self: flex-start; margin-bottom: var(--space-4);">Available now</span>
+            <h3>{feat.name}</h3>
+            <p style="flex: 1;">{feat.shortSummary}</p>
+            <span style="font-size: 0.9rem; font-weight: 600; color: var(--brand-on-tint);">
+              Explore {feat.navTitle} &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface section-below-fold">
+    <div class="container">
+      <div class="section-header">
+        <h2>Planned roadmap</h2>
+        <p>
+          These capabilities are planned for future versions after initial launch feedback and are not yet active in the current app.
+        </p>
+      </div>
+      <div class="grid-4">
+        {COMING_SOON_FEATURES.map((item) => (
+          <article class="card">
+            <span class="badge badge-info" style="align-self: flex-start; margin-bottom: var(--space-4);">Coming soon</span>
+            <h3>{item.name}</h3>
+            <p style="margin-bottom: var(--space-2); flex: 1;">{item.description}</p>
+            <p style="margin: 0; font-size: 0.8125rem; color: var(--text-muted);">{item.versionTag}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="card card-tint" style="margin-top: var(--space-8); align-items: flex-start;">
+        <h2 style="font-size: 1.375rem;">Ready to see how Greenlit fits your store?</h2>
+        <p>
+          Compare plan limits on our <a href="/pricing/">Pricing page</a>, check barcodes immediately in the{" "}
+          <a href="/tools/gtin-checker/">free GTIN checker</a>, or request access below.
+        </p>
+        <div class="btn-group">
+          <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+          <a href="/pricing/" class="btn btn-secondary">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

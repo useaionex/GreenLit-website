@@ -1,0 +1,308 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqList from "../components/FaqList.astro";
+import Illustrations from "../components/Illustrations.astro";
+import { SITE_CONFIG, getPrimaryCta } from "../data/site";
+import { FEATURES } from "../data/features";
+import { PRICING_PLANS, BILLING_NOTES, PRICING_BY_TIER, ANNUAL_DISCOUNT_PERCENT } from "../data/pricing";
+import { HOME_FAQS } from "../data/faq";
+import { SCREENSHOTS } from "../data/screenshots";
+
+const cta = getPrimaryCta();
+const pageTitle = "Greenlit | Google Merchant Center Monitor for Shopify";
+const pageDescription =
+  "Send Shopify products via Google Merchant API, spot disapprovals early, validate GTIN barcodes, check storefront pages, and get grouped alerts.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE_CONFIG.brandName,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Shopify Web Admin",
+    url: SITE_CONFIG.domain,
+    description: pageDescription,
+    offers: PRICING_PLANS.map((plan) => ({
+      "@type": "Offer",
+      name: plan.name,
+      price: String(plan.priceMonthlyUsd),
+      priceCurrency: "USD",
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/og/og-home.png"
+  jsonLd={jsonLd}
+>
+  <section class="section section-surface" style="padding-block: var(--space-12) var(--space-16);">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Built for Shopify &middot; Google Merchant API</p>
+        <h1>Know why Google approves or blocks your Shopify products</h1>
+        <p class="lead">
+          Greenlit syncs your Shopify catalog through Google&apos;s Merchant API, checks your storefront
+          pages and barcodes, and explains every disapproval inside Shopify Admin.
+        </p>
+        <div class="btn-group" style="margin-top: var(--space-6);">
+          <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+          <a href="/how-it-works/" class="btn btn-secondary">How it works</a>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: var(--space-4); margin-bottom: 0;">
+          Free plan for up to {PRICING_BY_TIER.FREE.productLimit} active products. Read-only Shopify permissions (<code>read_products</code>, <code>read_inventory</code>).
+        </p>
+      </div>
+
+      <figure class="shot-frame">
+        <img
+          src={SCREENSHOTS.dashboardHealth.src}
+          width={SCREENSHOTS.dashboardHealth.width}
+          height={SCREENSHOTS.dashboardHealth.height}
+          alt={SCREENSHOTS.dashboardHealth.alt}
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption class="shot-caption">{SCREENSHOTS.dashboardHealth.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-below-fold">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Shopify feeds get flagged without warning</h2>
+        <p>
+          Google Shopping disapprovals rarely start as big outages. Small catalog or storefront gaps add up quietly until impressions drop.
+        </p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <span class="badge badge-critical" style="align-self: flex-start; margin-bottom: var(--space-4);">Feed block</span>
+          <h3>Cryptic Merchant Center errors</h3>
+          <p style="margin-bottom: 0;">
+            Raw API issue codes hide simple fixes like a missing description, truncated title, or URL problem.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge badge-warning" style="align-self: flex-start; margin-bottom: var(--space-4);">Identifiers</span>
+          <h3>Typos and invalid barcodes</h3>
+          <p style="margin-bottom: 0;">
+            One wrong GTIN digit or leading zero stripped in a spreadsheet causes Google to reject matching variants.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge badge-warning" style="align-self: flex-start; margin-bottom: var(--space-4);">Storefront</span>
+          <h3>Unpublished policy pages</h3>
+          <p style="margin-bottom: 0;">
+            A store password lock or missing shipping, contact, refund, privacy, or terms page can halt Merchant Center approval.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge badge-info" style="align-self: flex-start; margin-bottom: var(--space-4);">Timing</span>
+          <h3>Delayed awareness</h3>
+          <p style="margin-bottom: 0;">
+            Without proactive monitoring, stores often discover blocked products days after prices or stock changed.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface section-below-fold">
+    <div class="container">
+      <div class="grid-2" style="align-items: center; gap: var(--space-8);">
+        <div>
+          <h2>What Greenlit does inside Shopify Admin</h2>
+          <p>
+            One calm workspace to send products through Google&apos;s current Merchant API and spot issues early.
+          </p>
+          <ul class="check-list">
+            <li>
+              <strong>Syncs via Merchant API:</strong> Built for Google&apos;s Merchant API (Google shut down the legacy Content API on August 18, 2026) with live Shopify webhook updates.
+            </li>
+            <li>
+              <strong>Explains every issue in plain words:</strong> Groups disapprovals and warnings by root cause with direct links to edit the affected product in Shopify.
+            </li>
+            <li>
+              <strong>Audits store pages &amp; barcodes:</strong> Checks seven storefront trust signals daily and validates GS1 barcode check digits locally before sending.
+            </li>
+            <li>
+              <strong>Applies safe, feed-only fixes:</strong> Lets you patch blank brands, empty descriptions, and long titles sent to Google without altering your Shopify store copy.
+            </li>
+            <li>
+              <strong>Sends grouped hourly alerts:</strong> Emails you only when status drops, new issues, 10-point score dips, or broken store pages occur after your baseline.
+            </li>
+          </ul>
+        </div>
+        <div class="card card-tint" style="align-items: center; text-align: center;">
+          <Illustrations name="hero-health" />
+          <p style="margin-top: var(--space-4); margin-bottom: 0; font-size: 0.9375rem; color: var(--brand-on-tint); font-weight: 600;">
+            Transparent 0-100 health score computed directly from your reviewed Google product statuses.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-below-fold">
+    <div class="container">
+      <div class="section-header">
+        <h2>How it works in three steps</h2>
+        <p>Start with read-only Shopify access and review real status data without leaving Shopify Admin.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-success" style="align-self: flex-start; margin-bottom: var(--space-4);">Step 1</span>
+          <h3>Install and sync Shopify</h3>
+          <p style="margin-bottom: 0;">
+            Greenlit reads your active products, variants, barcodes, and inventory policy using <code>read_products</code> and <code>read_inventory</code> scopes.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge badge-success" style="align-self: flex-start; margin-bottom: var(--space-4);">Step 2</span>
+          <h3>Connect Google Merchant Center</h3>
+          <p style="margin-bottom: 0;">
+            Sign in with Google via OAuth, select your Merchant Center account, and Greenlit configures an API data source and queues your active catalog.
+          </p>
+        </article>
+        <article class="card">
+          <span class="badge badge-success" style="align-self: flex-start; margin-bottom: var(--space-4);">Step 3</span>
+          <h3>Monitor, fix, and stay alerted</h3>
+          <p style="margin-bottom: 0;">
+            Follow clear fix steps for flagged items, verify your storefront pages, and rely on background webhooks plus grouped email alerts as stock changes.
+          </p>
+        </article>
+      </div>
+      <div style="margin-top: var(--space-6);">
+        <a href="/how-it-works/" class="btn btn-secondary">See the full Merchant Center setup steps</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface section-below-fold">
+    <div class="container">
+      <div class="section-header">
+        <h2>Explore every capability</h2>
+        <p>Each feature focuses on helping Shopify merchants understand and resolve Google feed blockers clearly.</p>
+      </div>
+      <div class="grid-4">
+        {FEATURES.map((feat) => (
+          <a href={`/features/${feat.slug}/`} class="card card-link">
+            <h3 style="font-size: 1.0625rem;">{feat.name}</h3>
+            <p style="font-size: 0.9375rem; flex: 1;">{feat.shortSummary}</p>
+            <span style="font-size: 0.875rem; font-weight: 600; color: var(--brand-on-tint);">
+              Read more &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+      <div style="margin-top: var(--space-6);">
+        <a href="/features/" class="btn btn-secondary">View all features &amp; upcoming V2 roadmap</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-below-fold">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple pricing billed through Shopify</h2>
+        <p>{BILLING_NOTES[0]}</p>
+      </div>
+      <div class="grid-3">
+        {PRICING_PLANS.map((plan) => (
+          <article class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4);">
+              <h3 style="margin: 0;">{plan.name}</h3>
+              {plan.badge ? (
+                <span class="badge badge-success">{plan.badge}</span>
+              ) : (
+                <span class="badge badge-neutral">Starter tier</span>
+              )}
+            </div>
+            <p style="margin-bottom: var(--space-1);">
+              <strong style="font-size: 2rem; color: var(--text-primary);">{plan.priceDisplay}</strong>{" "}
+              <span style="color: var(--text-muted); font-size: 0.9375rem;">{plan.billingCycleNote}</span>
+            </p>
+            {plan.priceAnnualUsd > 0 && (
+              <p style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: var(--space-2);">
+                Or {plan.annualPriceDisplay}/year (save {ANNUAL_DISCOUNT_PERCENT}%)
+              </p>
+            )}
+            <p style="font-size: 0.9375rem;">{plan.summary}</p>
+            <ul style="margin: 0 0 var(--space-6); padding-left: var(--space-4); color: var(--text-secondary); font-size: 0.9rem;">
+              {plan.includes.slice(0, 3).map((line) => (
+                <li style="margin-bottom: var(--space-2);">{line}</li>
+              ))}
+            </ul>
+            <a href="/pricing/" class="btn btn-secondary" style="margin-top: auto;">Compare plan details</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface section-below-fold">
+    <div class="container prose-width" style="margin-inline: auto; max-width: 800px;">
+      <div class="section-header">
+        <h2>Frequently asked questions</h2>
+        <p>Honest answers about permissions, barcodes, update timing, and Google&apos;s review process.</p>
+      </div>
+      <FaqList items={HOME_FAQS} />
+      <p style="margin-top: var(--space-6); margin-bottom: 0;">
+        Have another question? Visit the <a href="/help/">Help center &amp; FAQ</a> or read our <a href="/guides/">Merchant Center guides</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-below-fold">
+    <div class="container">
+      <div class="card card-tint" style="text-align: center; align-items: center; padding: var(--space-8);">
+        <h2 style="max-width: 24ch;">Keep your Shopify feed clean and transparent</h2>
+        <p class="lead" style="text-align: center; margin-bottom: var(--space-6);">
+          Test individual barcodes right away in our free browser tool, or join the early access list for Greenlit.
+        </p>
+        <div class="btn-group" style="justify-content: center;">
+          <a href={cta.href} class="btn btn-primary">{cta.label}</a>
+          <a href="/tools/gtin-checker/" class="btn btn-secondary">Try free GTIN checker</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.02fr 1.18fr;
+    }
+  }
+
+  .check-list {
+    margin: 0;
+    padding-left: var(--space-6);
+    display: grid;
+    gap: var(--space-4);
+    color: var(--text-secondary);
+  }
+</style>

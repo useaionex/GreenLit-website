@@ -1,0 +1,113 @@
+---
+export interface Props {
+  name: "hero-health" | "empty-clear" | "store-check" | "sync-flow" | "barcode-scan" | "alert-bell";
+  class?: string;
+}
+
+const { name, class: className = "" } = Astro.props;
+---
+
+{name === "hero-health" && (
+  <svg
+    class={className}
+    viewBox="0 0 360 220"
+    width="360"
+    height="220"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect x="8" y="8" width="344" height="204" rx="16" fill="#FFFFFF" stroke="#DDE4E0" stroke-width="1.5" />
+    <circle cx="90" cy="110" r="48" stroke="#E6F4EE" stroke-width="12" />
+    <circle
+      cx="90"
+      cy="110"
+      r="48"
+      stroke="#12805C"
+      stroke-width="12"
+      stroke-linecap="round"
+      stroke-dasharray="256 302"
+      transform="rotate(-90 90 110)"
+    />
+    <text x="90" y="106" text-anchor="middle" fill="#151C18" font-family="system-ui, sans-serif" font-size="24" font-weight="700">85</text>
+    <text x="90" y="126" text-anchor="middle" fill="#4A5550" font-family="system-ui, sans-serif" font-size="11" font-weight="600">SCORE</text>
+
+    <rect x="166" y="42" width="160" height="30" rx="8" fill="#E6F4EE" />
+    <circle cx="182" cy="57" r="5" fill="#12805C" />
+    <rect x="196" y="53" width="74" height="8" rx="4" fill="#0F6D4E" opacity="0.7" />
+    <rect x="286" y="53" width="26" height="8" rx="4" fill="#12805C" />
+
+    <rect x="166" y="84" width="160" height="30" rx="8" fill="#FEF6E6" />
+    <circle cx="182" cy="99" r="5" fill="#B45309" />
+    <rect x="196" y="95" width="64" height="8" rx="4" fill="#854D0E" opacity="0.65" />
+    <rect x="286" y="95" width="26" height="8" rx="4" fill="#B45309" />
+
+    <rect x="166" y="126" width="160" height="30" rx="8" fill="#E8F3FF" />
+    <circle cx="182" cy="141" r="5" fill="#1E429F" />
+    <rect x="196" y="137" width="82" height="8" rx="4" fill="#1E429F" opacity="0.6" />
+    <rect x="286" y="137" width="26" height="8" rx="4" fill="#1E429F" />
+
+    <rect x="166" y="168" width="160" height="22" rx="6" fill="#F1F5F3" />
+    <rect x="178" y="175" width="96" height="8" rx="4" fill="#58655E" opacity="0.45" />
+  </svg>
+)}
+
+{name === "empty-clear" && (
+  <svg class={className} viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+    <circle cx="60" cy="60" r="52" fill="#E6F4EE" />
+    <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#12805C" stroke-width="3" />
+    <path d="M46 61l9 9 19-20" stroke="#12805C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+
+{name === "store-check" && (
+  <svg class={className} viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+    <rect x="18" y="22" width="84" height="76" rx="12" fill="#FFFFFF" stroke="#C4D0CA" stroke-width="2" />
+    <path d="M18 40h84" stroke="#DDE4E0" stroke-width="2" />
+    <circle cx="32" cy="31" r="3" fill="#12805C" />
+    <circle cx="42" cy="31" r="3" fill="#DDE4E0" />
+    <rect x="30" y="52" width="44" height="8" rx="4" fill="#E6F4EE" />
+    <rect x="30" y="68" width="60" height="8" rx="4" fill="#F1F5F3" />
+    <circle cx="88" cy="84" r="18" fill="#12805C" />
+    <path d="M81 84l5 5 10-10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+
+{name === "sync-flow" && (
+  <svg class={className} viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+    <rect x="14" y="34" width="34" height="52" rx="8" fill="#E6F4EE" stroke="#12805C" stroke-width="2" />
+    <rect x="72" y="34" width="34" height="52" rx="8" fill="#FFFFFF" stroke="#12805C" stroke-width="2" />
+    <path d="M52 50h16m-4-4l4 4-4 4" stroke="#12805C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M68 70H52m4-4l-4 4 4 4" stroke="#0F6D4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+
+{name === "barcode-scan" && (
+  <svg class={className} viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+    <rect x="16" y="28" width="88" height="64" rx="10" fill="#FFFFFF" stroke="#C4D0CA" stroke-width="2" />
+    <rect x="28" y="42" width="4" height="36" fill="#151C18" />
+    <rect x="36" y="42" width="2" height="36" fill="#151C18" />
+    <rect x="42" y="42" width="6" height="36" fill="#151C18" />
+    <rect x="52" y="42" width="3" height="36" fill="#151C18" />
+    <rect x="60" y="42" width="5" height="36" fill="#151C18" />
+    <rect x="70" y="42" width="2" height="36" fill="#151C18" />
+    <rect x="76" y="42" width="6" height="36" fill="#151C18" />
+    <rect x="86" y="42" width="4" height="36" fill="#151C18" />
+    <rect x="22" y="58" width="76" height="3" rx="1.5" fill="#12805C" />
+  </svg>
+)}
+
+{name === "alert-bell" && (
+  <svg class={className} viewBox="0 0 120 120" width="120" height="120" fill="none" aria-hidden="true">
+    <circle cx="60" cy="60" r="46" fill="#E6F4EE" />
+    <path
+      d="M60 30c-11 0-19 8.5-19 19v13l-5 8h48l-5-8V49c0-10.5-8-19-19-19z"
+      fill="#FFFFFF"
+      stroke="#12805C"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <path d="M53 74a7 7 0 0 0 14 0" stroke="#12805C" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="80" cy="36" r="10" fill="#12805C" />
+    <path d="M80 31v6m0 4v1" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+  </svg>
+)}

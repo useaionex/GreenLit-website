@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { SITE_CONFIG } from "../data/site";
+
+const title = "Security & Data Handling | Greenlit for Shopify";
+const description =
+  "How Greenlit isolates Shopify stores, encrypts Google OAuth tokens, verifies webhooks with HMAC, and handles data erasure.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://getgreenlit.shop/" },
+    { "@type": "ListItem", position: 2, name: "Security & data", item: "https://getgreenlit.shop/security/" },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <PageHeader
+    eyebrow="Security & Privacy"
+    title="How Greenlit protects your store and tokens"
+    lead="Greenlit handles only product catalog metadata, storefront page checks, and Google connection credentials. It collects zero customer or order records."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Security & data" },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Minimal Shopify permissions</h2>
+          <p style="margin-bottom: 0;">
+            Greenlit requests only <code>read_products</code> (titles, vendors, handles, images, barcodes, variants) and <code>read_inventory</code> (tracking status and stock levels). Customer lists, addresses, and order tables are never requested or stored.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Strict per-store isolation</h2>
+          <p style="margin-bottom: 0;">
+            Every Shopify Admin request validates a signed App Bridge session token, and every Postgres database query filters explicitly by your store&apos;s internal <code>shopId</code> so merchants can never access another store&apos;s catalog or statuses.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Encrypted Google OAuth tokens</h2>
+          <p style="margin-bottom: 0;">
+            Offline Google refresh tokens are encrypted at rest with AES-256-GCM using keys managed via environment secrets, and tokens never appear in application logs or browser responses.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Verified webhooks &amp; safe fetches</h2>
+          <p style="margin-bottom: 0;">
+            Every incoming Shopify webhook verifies an HMAC-SHA256 signature before parsing. Storefront checks enforce SSRF protections, HTTPS/HTTP scheme rules, 6-second timeouts, and public IP validation.
+          </p>
+        </article>
+      </div>
+
+      <div class="article-prose" style="margin-top: var(--space-12);">
+        <h2>Webhook compliance &amp; complete deletion</h2>
+        <p>
+          Greenlit implements all required Shopify compliance webhooks (<code>customers/data_request</code>, <code>customers/redact</code>, and <code>shop/redact</code>) plus <code>app/uninstalled</code>:
+        </p>
+        <ul>
+          <li><strong>Disconnecting Google:</strong> Immediately revokes OAuth access with Google, deletes encrypted tokens, and cancels pending feed jobs.</li>
+          <li><strong>Uninstalling the app:</strong> Immediately clears active Shopify sessions, cancels background sync and alert jobs, and pauses scheduled checks.</li>
+          <li><strong>Shop redaction (<code>shop/redact</code>):</strong> Permanently deletes the shop record along with all products, variants, Google send logs, status history, daily snapshots, storefront checks, alert recipients, alert history, and unsubscribe token hashes.</li>
+        </ul>
+        <p>
+          Questions regarding security? Email <a href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a> or review our <a href="/privacy/">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
