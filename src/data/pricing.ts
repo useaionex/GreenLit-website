@@ -1,4 +1,4 @@
-import rawPlansConfig from "../../../config/plans.json";
+import rawPlansConfig from "../../config/plans.json";
 
 export type PlanTierId = "free" | "standard" | "plus";
 

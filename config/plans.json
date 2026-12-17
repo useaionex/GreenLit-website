@@ -1,0 +1,50 @@
+{
+  "currencyCode": "USD",
+  "variantSafetyMultiplier": 5,
+  "warningThresholdRatio": 0.8,
+  "annualDiscountPercent": 10,
+  "sharedCoreFeatures": [
+    "Automatic Google Merchant API feed sync",
+    "Google status dashboard and plain-English issue list",
+    "0-100 store feed health score",
+    "Storefront page readiness check",
+    "Barcode (GTIN) validator and helper",
+    "Safe non-destructive feed fixes",
+    "Grouped hourly email alerts"
+  ],
+  "plans": {
+    "FREE": {
+      "tier": "FREE",
+      "name": "Free",
+      "summary": "For smaller stores getting started with Google Merchant Center.",
+      "monthlyPriceUsd": 0,
+      "annualPriceUsd": 0,
+      "productLimit": 25,
+      "trialDays": 0,
+      "shopifyMonthlyPlanName": null,
+      "shopifyAnnualPlanName": null
+    },
+    "STANDARD": {
+      "tier": "STANDARD",
+      "name": "Standard",
+      "summary": "Higher product limit for growing Shopify catalogs.",
+      "monthlyPriceUsd": 4.99,
+      "annualPriceUsd": 53.89,
+      "productLimit": 500,
+      "trialDays": 21,
+      "shopifyMonthlyPlanName": "Greenlit Standard",
+      "shopifyAnnualPlanName": "Greenlit Standard (Annual)"
+    },
+    "PLUS": {
+      "tier": "PLUS",
+      "name": "Plus",
+      "summary": "Highest capacity for large Shopify catalogs.",
+      "monthlyPriceUsd": 9.99,
+      "annualPriceUsd": 107.89,
+      "productLimit": 5000,
+      "trialDays": 21,
+      "shopifyMonthlyPlanName": "Greenlit Plus",
+      "shopifyAnnualPlanName": "Greenlit Plus (Annual)"
+    }
+  }
+}
