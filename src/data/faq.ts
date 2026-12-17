@@ -8,7 +8,7 @@ export interface FaqItem {
   question: string;
   answer: string;
 }
-
+// test
 export const HOME_FAQS: readonly FaqItem[] = [
   {
     question: "Does Greenlit guarantee my products will be approved by Google?",
